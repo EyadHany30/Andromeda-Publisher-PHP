@@ -1,0 +1,329 @@
+/* =========================================
+   ABOUT SECTION
+========================================= */
+.about-main {
+  padding: 5rem 0;
+  background: var(--white);
+}
+
+.about-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-image-wrapper {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.about-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-image-badge {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--secondary-color);
+  color: var(--white);
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.badge-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.badge-text {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  opacity: 0.95;
+}
+
+.about-text-content {
+  padding: 2rem 0;
+}
+
+.about-main-title {
+  font-size: 2.5rem;
+  color: var(--dark-color);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.about-main-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: var(--col-);
+  border-radius: 2px;
+}
+
+.about-main-description {
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.about-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--gray-100);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.about-feature-item:hover {
+  transform: translateX(10px);
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.about-feature-item h4 {
+  color: var(--dark-color);
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.about-feature-item p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   VISION & MISSION
+========================================= */
+.vision-mission {
+  padding: 5rem 0;
+  background: var(--light-color);
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.vm-card {
+  background: var(--white);
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.vm-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.vm-icon {
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+}
+
+.vm-title {
+  font-size: 2rem;
+  color: var(--primary-light);
+  margin-bottom: 1.5rem;
+}
+
+.vm-description {
+  color: var(--text-light);
+  line-height: 1.4;
+  font-size: 1.05rem;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+.vm-list {
+  list-style: none;
+  color: var(--text-light);
+  line-height: 2;
+}
+
+.vm-list li {
+  padding: 0.5rem 0;
+  padding-left: 2rem;
+  position: relative;
+}
+
+.vm-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--secondary-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   Responsive خاص بصفحة About
+   تحسين أبعاد وترتيب العناصر بدون تغيير الشكل العام
+========================================= */
+@media (max-width: 1200px) {
+  .about-content-grid {
+    gap: 3rem;
+  }
+
+  .vm-grid {
+    gap: 2rem;
+  }
+  .header-top {
+    height: 85px;
+    border-radius: 0;
+  }
+  .logo-img {
+    height: 55px;
+  }
+}
+
+@media (max-width: 992px) {
+  .about-main {
+    padding: 4rem 0;
+  }
+
+  .about-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-image-wrapper {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .about-text-content {
+    padding: 0;
+  }
+
+  .about-main-title {
+    font-size: 2.2rem;
+  }
+
+  .vm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-card {
+    padding: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-main {
+    padding: 3.5rem 0;
+  }
+
+  .about-content-grid {
+    gap: 2rem;
+  }
+
+  .about-main-title {
+    font-size: 2rem;
+  }
+
+  .about-main-description,
+  .vm-description {
+    font-size: 1rem;
+  }
+
+  .about-feature-item {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .about-feature-item h4 {
+    font-size: 1.05rem;
+  }
+
+  .vm-card {
+    padding: 2rem;
+  }
+
+  .vm-title {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .about-main {
+    padding: 3rem 0;
+  }
+
+  .about-main-title {
+    font-size: 1.7rem;
+  }
+
+  .about-main-title::after {
+    width: 60px;
+  }
+
+  .about-main-description,
+  .vm-description {
+    font-size: 0.95rem;
+  }
+
+  .about-feature-item {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .feature-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .vm-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .vm-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .vm-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+}

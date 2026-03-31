@@ -1,0 +1,251 @@
+/* =========================
+   قسم الكتب
+========================= */
+.projects-grid-section {
+  padding: 5rem 0;
+  background: var(--gray-100);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: row;
+  background: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 240px;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-image {
+  flex: 0 0 40%;
+  min-width: 150px;
+  max-width: 40%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.project-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.05);
+}
+
+.project-info {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-title {
+  font-size: 1rem;
+  color: var(--gray-700);
+  margin-bottom: 0.5rem;
+}
+
+.project-location {
+  color: #750000;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+}
+
+.project-subject {
+  font-size: 1rem;
+  color: var(--gray-700);
+  margin-bottom: 0.15rem;
+}
+
+.project-description {
+  color: var(--gray-700);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* =========================
+   قسم الحقوق والمحتوى السفلي
+========================= */
+.rights-content {
+  padding-bottom: 80px;
+}
+
+.rights-container {
+  margin-top: 20px;
+}
+
+.rights-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 14px;
+  margin-bottom: 50px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+}
+
+.rights-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.rights-card h2 {
+  font-size: 1.55rem;
+  margin-bottom: 25px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rights-card p {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.rights-card ul {
+  padding-left: 22px;
+  margin-top: 20px;
+}
+
+.rights-card li {
+  margin-bottom: 12px;
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+.rights-card li::marker {
+  color: var(--primary);
+}
+
+.rights-card + .rights-card {
+  border-top: 4px solid var(--primary-50);
+}
+
+.rights-card a {
+  color: var(--primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.rights-card a:hover {
+  color: var(--primary-dark);
+}
+
+ul li.dot::marker {
+  color: #1f2937;
+}
+
+/* =========================================
+   إصلاح النصوص الطويلة والإيميلات
+========================================= */
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 1200px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .header-top {
+    height: 85px; /* تقليل الارتفاع في الموبايل */
+    border-radius: 0; /* شكل أنعم */
+  }
+
+  .logo-img {
+    height: 55px !important; /* توحيد حجم اللوجو */
+  }
+}
+
+@media (max-width: 768px) {
+  .project-card {
+    flex-direction: column; /* الصورة فوق والكلام تحت */
+    align-items: center; /* توسيط العناصر أفقياً */
+    text-align: center; /* توسيط النصوص */
+    min-height: auto; /* خليه ياخد مساحة المحتوى */
+    padding: 1.5rem;
+  }
+  .project-info {
+    padding: 0; /* شيلنا الـ padding عشان الـ card واخد padding أصلاً */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* لضمان إن الـ Titles في النص */
+  }
+  .project-image {
+    flex: 0 0 auto;
+    width: 100%; /* عرض الصورة بالكامل */
+    max-width: 200px; /* حددنا أقصى عرض عشان الصورة متفرشش أوي */
+    margin-bottom: 1rem; /* مسافة تحت الصورة */
+    padding: 0;
+  }
+  .project-image img {
+    height: auto; /* يحافظ على أبعاد الصورة */
+    max-height: 250px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .rights-card {
+    padding: 25px 20px; /* تقليل الـ padding عشان يناسب الموبايل */
+    text-align: center;
+  }
+
+  .rights-card h2 {
+    flex-direction: column; /* يخلي الأيقونة فوق والكلام تحتها عشان يتوسطوا صح */
+    justify-content: center; /* التوسيط الأفقي */
+    align-items: center; /* التوسيط الرأسي */
+    text-align: center;
+    gap: 8px; /* تقليل المسافة بين الأيقونة والنص */
+    font-size: 1.3rem; /* تصغير الخط شوية للموبايل */
+  }
+
+  /* لو عايز النص اللي تحت العنوان (ul/li) يتوسط هو كمان */
+  .rights-card {
+    padding: 25px 20px; /* تقليل الـ padding عشان يناسب الموبايل */
+    text-align: center;
+  }
+
+  .rights-card h2 {
+    flex-direction: column; /* يخلي الأيقونة فوق والكلام تحتها عشان يتوسطوا صح */
+    justify-content: center; /* التوسيط الأفقي */
+    align-items: center; /* التوسيط الرأسي */
+    text-align: center;
+    gap: 8px; /* تقليل المسافة بين الأيقونة والنص */
+    font-size: 1.3rem; /* تصغير الخط شوية للموبايل */
+  }
+
+  .rights-card li {
+    text-align: justify;
+    text-justify: inter-character;
+  }
+  .rights-card p {
+    text-align: justify;
+    text-justify: inter-character;
+  }
+}

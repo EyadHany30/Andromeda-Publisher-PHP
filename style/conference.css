@@ -1,0 +1,363 @@
+.conference-section {
+  padding: 4rem 0;
+  background: var(--bg-secondary);
+}
+
+/* .conference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+} */
+
+/* تعديل الـ Grid الأساسي */
+.conference-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(300px, 1fr)
+  ); /* يوزع نفسه ذكياً */
+  gap: 1.5rem;
+  width: 100%; /* عشان يلتزم بعرض الأب */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px; /* أمان عشان ميخبطش في حواف الشاشة */
+  box-sizing: border-box;
+}
+.conference-section-content .container {
+  margin: 25px auto;
+}
+/* ================== CARD ================== */
+
+/* .conference-card {
+  background: var(--white);
+  margin-top: 60px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+} */
+.conference-card {
+  background: var(--white);
+  margin: 15px 0; /* قلل المارجن وبلاش 60px كتير أوي */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  width: 100%; /* إجباري ميتخطاش عرضه */
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  color: inherit;
+}
+
+.conference-card:visited {
+  color: inherit;
+}
+
+.conference-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* ================== LARGE / WIDE / TALL ================== */
+
+.conference-card.large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.conference-card.wide {
+  grid-column: span 2;
+}
+
+.conference-card.tall {
+  grid-row: span 2;
+}
+
+/* ================== IMAGE ================== */
+
+.conference-image {
+  height: 200px;
+  width: 100%;
+}
+
+.conference-card.large .conference-image,
+.conference-card.tall .conference-image {
+  height: 100%;
+  min-height: 200px;
+}
+
+.conference-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* display: block; */
+}
+
+/* ================== INFO BAR ================== */
+
+.conference-info {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 0;
+  background: var(--gray-900);
+  height: 70px;
+  position: relative;
+}
+
+.conference-card.large .conference-info {
+  min-height: 90px;
+}
+
+/* ================== DATE ================== */
+
+.conference-date {
+  background: var(--gray-300);
+  padding: 0.5rem 0.7rem;
+  text-align: center;
+  min-width: 55px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+
+  /* تثبيت اللون */
+  color: var(--gray-900);
+}
+
+.conference-date .day {
+  display: block;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--gray-900);
+}
+
+.conference-date .month {
+  font-size: 15px;
+  color: var(--gray-900);
+}
+
+/* ================== TITLE ================== */
+
+.conference-title {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--white);
+  margin: 0;
+  padding-left: 0.8rem;
+  display: flex;
+  align-items: center;
+}
+
+/* ================== RESPONSIVE FIX (The Solution) ================== */
+
+@media (max-width: 992px) {
+  .conference-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 0; /* بيعمل مسافة أمان من الجناب */
+  }
+}
+
+@media (max-width: 768px) {
+  /* 1. إجبار الـ Grid يبقى عمود واحد فقط */
+  .conference-grid {
+    grid-template-columns: 1fr !important;
+    width: 100%;
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+
+  /* 2. إلغاء تمدد الكروت (نخليهم كلهم مقاس واحد في الموبايل) */
+  .conference-card.large,
+  .conference-card.wide,
+  .conference-card.tall,
+  .conference-card-land {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    margin-top: 20px !important; /* تقليل الفراغ العلوي الكبير */
+  }
+
+  /* 3. تظبيط الصور عشان متطلعش بره الكارت */
+  .conference-image {
+    height: 180px !important; /* ارتفاع مناسب للموبايل */
+    width: 100%;
+  }
+
+  /* 4. تظبيط الكلام عشان ميبقاش محشور */
+  .conference-title {
+    font-size: 0.85rem !important;
+    padding: 10px;
+    line-height: 1.4;
+  }
+
+  .conference-info {
+    height: auto; /* خليه مرن مع حجم الكلام */
+    min-height: 60px;
+  }
+}
+
+@media (max-width: 1068px) {
+  /* 1. إجبار الـ Grid يبقى عمود واحد فقط */
+  .conference-grid {
+    grid-template-columns: 1fr !important;
+    width: 100%;
+    padding: 0 15px;
+    box-sizing: border-box;
+  }
+
+  /* 2. إلغاء تمدد الكروت (نخليهم كلهم مقاس واحد في الموبايل) */
+  .conference-card.large,
+  .conference-card.wide,
+  .conference-card.tall,
+  .conference-card-land {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    margin-top: 20px !important; /* تقليل الفراغ العلوي الكبير */
+  }
+
+  /* 3. تظبيط الصور عشان متطلعش بره الكارت */
+  .conference-image {
+    height: 180px !important; /* ارتفاع مناسب للموبايل */
+    width: 100%;
+  }
+
+  /* 4. تظبيط الكلام عشان ميبقاش محشور */
+  .conference-title {
+    font-size: 0.85rem !important;
+    padding: 10px;
+    line-height: 1.4;
+  }
+
+  .conference-info {
+    height: auto; /* خليه مرن مع حجم الكلام */
+    min-height: 60px;
+  }
+}
+
+/* =========================================
+   Responsive للفوتر
+   ========================================= */
+
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-top {
+    padding: 50px 0 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 30px;
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-legal {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-title {
+    font-size: 1.2rem;
+  }
+
+  .footer-links a,
+  .footer-description,
+  .contact-info li {
+    font-size: 0.9rem;
+    margin-right: 15px;
+  }
+}
+
+/* =========================================
+   Responsive للهيدر و الناف
+========================================= */
+
+@media (max-width: 768px) {
+  /* 1. نخلي الـ Nav يفضل مكانه عادي مش Side Menu */
+  .main-nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: auto; /* عشان مياخدش طول الشاشة كلها */
+    padding: 0.5rem 0;
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+  }
+
+  /* 2. نصلح رصّة اللينكات */
+  .nav-list {
+    flex-direction: row; /* يفضلوا جنب بعض */
+    flex-wrap: wrap; /* يسمح لهم ينزلوا سطر جديد لو الشاشة صغيرة جداً */
+    justify-content: center;
+    gap: 8px 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    list-style: none !important;
+  }
+
+  /* 3. نصغر حجم الخط شوية عشان يكفي */
+  .nav-list a,
+  .dropdown-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    padding: 4px 2px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  /* 4. نلغي الخطوط اللي تحت اللينكات اللي كانت في الـ Side Menu */
+  .nav-list li {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    border: 0 !important;
+  }
+
+  /* 5. الـ Dropdown يفتح تحت اللينك بتاعه بشكل بسيط */
+  .dropdown-menu {
+    display: none !important;
+  }
+
+  .header-top {
+    height: 85px; /* تقليل الارتفاع في الموبايل */
+    border-radius: 0; /* شكل أنعم */
+  }
+
+  .logo-img {
+    height: 55px !important; /* توحيد حجم اللوجو */
+  }
+}
+@media (max-width: 1024px) {
+  .nav-list a,
+  .dropdown-toggle {
+    font-size: 11px !important;
+    padding: 3px 1px !important;
+  }
+}

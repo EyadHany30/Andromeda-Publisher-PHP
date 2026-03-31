@@ -1,0 +1,102 @@
+.rights-hero {
+  background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+  color: var(--white);
+  text-align: center;
+
+  padding: 90px 0;
+  margin-bottom: 60px;
+}
+
+.rights-hero h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.rights-hero p {
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+
+.rights-content {
+  padding-bottom: 80px;
+}
+
+.rights-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 14px;
+  margin-bottom: 50px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+.rights-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.rights-card h2 {
+  font-size: 1.55rem;
+  margin-bottom: 25px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rights-card p {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.rights-card ul {
+  padding-left: 22px;
+  margin-top: 20px;
+}
+
+.rights-card li {
+  margin-bottom: 12px;
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+.rights-card li::marker {
+  color: var(--primary);
+}
+
+.rights-card + .rights-card {
+  border-top: 4px solid var(--primary-50);
+}
+
+.rights-card a {
+  color: var(--primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.rights-card a:hover {
+  color: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .rights-hero {
+    padding: 60px 20px;
+  }
+
+  .rights-hero h1 {
+    font-size: 2rem;
+  }
+
+  .rights-card {
+    padding: 28px 22px;
+  }
+
+  .rights-card h2 {
+    font-size: 1.3rem;
+  }
+}

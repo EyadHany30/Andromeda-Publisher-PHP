@@ -1,0 +1,76 @@
+================================================================
+Date:    2026-03-23 06:31:07
+Sent to: awl@andromedapublisher.org
+You have received a new message from the Andromeda Publisher website.
+
+Name:    AWL TEST
+Email:   TESTFROM@WEbSITE.NEW
+Phone:   124521244
+Subject: journals
+Journal: AWL
+
+Message:
+This a test message from the contact form going to the AWL mail 
+FRROM OUR NEW WEBSITE 
+(EYAD HANY)
+
+--
+Sent to: awl@andromedapublisher.org
+
+
+================================================================
+Date:    2026-03-23 06:32:54
+Sent to: ttp@andromedapublisher.org
+You have received a new message from the Andromeda Publisher website.
+
+Name:    TTP Test
+Email:   TTPTEST@Website.new
+Phone:   1234567889
+Subject: journals
+Journal: TTP
+
+Message:
+This a test message from the contact form going to the TTP mail 
+FROM OUR NEW WEBSITE 
+(EYAD HANY)
+
+--
+Sent to: ttp@andromedapublisher.org
+
+
+================================================================
+Date:    2026-03-23 06:33:33
+Sent to: books@andromedapublisher.org
+You have received a new message from the Andromeda Publisher website.
+
+Name:    BOOK TEST
+Email:   TESTBOOK@WEBSITE.NEW
+Phone:   124578354
+Subject: books
+
+Message:
+This a test message from the contact form going to the BOOKS mail 
+FROM OUR NEW WEBSITE 
+(EYAD HANY)
+
+--
+Sent to: books@andromedapublisher.org
+
+
+================================================================
+Date:    2026-03-23 06:42:14
+Sent to: ziadgamal618@gmail.com
+You have received a new message from the Andromeda Publisher website.
+
+Name:    Ziad Ahmed
+Email:   ziadgamal618@gmail.com
+Phone:   01014739332
+Subject: other
+
+Message:
+Test
+
+--
+Sent to: ziadgamal618@gmail.com
+
+
